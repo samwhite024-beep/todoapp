@@ -1,0 +1,24 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+# Android build outputs and local machine files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor-cordova-android-plugins/
+# Signing material must never be in the repository
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+release/
+*.p12
+*.pfx
+*.pw

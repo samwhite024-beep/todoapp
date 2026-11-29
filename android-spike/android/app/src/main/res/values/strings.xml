@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FamilyToDo SPIKE (test only)</string>
+    <string name="title_activity_main">FamilyToDo SPIKE (test only)</string>
+    <string name="package_name">com.familytodo.spike</string>
+    <string name="custom_url_scheme">com.familytodo.spike</string>
+    <string name="widget_description">Today or Priority tasks (test-only spike)</string>
+</resources>

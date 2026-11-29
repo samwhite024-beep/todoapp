@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; padding: env(safe-area-inset-top) 12px 24px; background: Canvas; color: CanvasText; }
+h1 { font-size: 1.1rem; margin: 12px 0 2px; }
+.banner { font-size: .75rem; padding: 6px 8px; border: 1px dashed currentColor; border-radius: 6px; margin: 6px 0 10px; }
+.tabs { display: flex; gap: 6px; margin: 8px 0; }
+.tabs button { flex: 1; padding: 10px 4px; border-radius: 8px; border: 1px solid GrayText; background: transparent; color: inherit; }
+.tabs button[aria-selected='true'] { background: Highlight; color: HighlightText; }
+.add { display: flex; gap: 6px; margin: 8px 0; }
+.add input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid GrayText; background: Field; color: FieldText; }
+.row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.row .title { flex: 1; text-align: left; background: none; border: 0; color: inherit; font-size: 1rem; padding: 10px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid currentColor; background: transparent; flex: none; }
+.move { font-size: .7rem; padding: 6px; border-radius: 6px; border: 1px solid GrayText; background: transparent; color: inherit; }
+.undo { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; margin: 8px 0; border-radius: 8px; background: color-mix(in srgb, Highlight 25%, transparent); }
+.undo button { padding: 6px 12px; }
+.panel { margin-top: 12px; padding: 10px; border: 1px solid GrayText; border-radius: 8px; font-size: .85rem; word-break: break-all; }
+.meta { font-size: .75rem; opacity: .8; margin-top: 10px; }
+.tools { display: flex; gap: 8px; margin-top: 14px; }
+.tools button { padding: 8px; }
