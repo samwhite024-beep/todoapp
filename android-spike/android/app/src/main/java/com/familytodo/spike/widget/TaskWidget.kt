@@ -94,12 +94,12 @@ private fun WidgetContent(list: String, data: WidgetData, fontScale: Float) {
     Column(GlanceModifier.fillMaxSize().background(surface).cornerRadius(16.dp).padding(8.dp)) {
         // Header: tapping the title opens the list; Add always captures into Backlog.
         Row(GlanceModifier.fillMaxWidth().height(WidgetFit.HEADER_DP.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                label,
-                modifier = GlanceModifier.defaultWeight().clickable(actionStartActivity(LaunchIntents.openList(context, list))),
-                style = TextStyle(color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp),
-                maxLines = 1,
-            )
+            Box(
+                GlanceModifier.defaultWeight().height(WidgetFit.HEADER_DP.dp).clickable(actionStartActivity(LaunchIntents.openList(context, list))),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(label, style = TextStyle(color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp), maxLines = 1)
+            }
             Box(
                 GlanceModifier.height(WidgetFit.HEADER_DP.dp).clickable(actionStartActivity(LaunchIntents.capture(context))),
                 contentAlignment = Alignment.Center,
@@ -138,12 +138,13 @@ private fun WidgetContent(list: String, data: WidgetData, fontScale: Float) {
                 ) {
                     Image(ImageProvider(R.drawable.ic_circle), contentDescription = "Complete ${t.title}", modifier = GlanceModifier.size(24.dp))
                 }
-                Text(
-                    t.title,
-                    modifier = GlanceModifier.defaultWeight().clickable(actionStartActivity(LaunchIntents.details(context, t.id))),
-                    style = TextStyle(color = ink, fontSize = 16.sp),
-                    maxLines = 1,
-                )
+                // The tap target is the full row height, not just the height of the letters.
+                Box(
+                    GlanceModifier.defaultWeight().height(rowDp.dp).clickable(actionStartActivity(LaunchIntents.details(context, t.id))),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(t.title, style = TextStyle(color = ink, fontSize = 16.sp), maxLines = 1)
+                }
             }
         }
 

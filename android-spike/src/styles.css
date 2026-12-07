@@ -4,7 +4,7 @@ h1 { font-size: 1.1rem; margin: 12px 0 2px; }
 .banner { font-size: .75rem; padding: 6px 8px; border: 1px dashed currentColor; border-radius: 6px; margin: 6px 0 10px; }
 .tabs { display: flex; gap: 6px; margin: 8px 0; }
 .tabs button { flex: 1; padding: 10px 4px; border-radius: 8px; border: 1px solid GrayText; background: transparent; color: inherit; }
-.tabs button[aria-selected='true'] { background: Highlight; color: HighlightText; }
+.tabs button[aria-selected='true'] { background: #1d5fd0; color: #ffffff; }
 .add { display: flex; gap: 6px; margin: 8px 0; }
 .add input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid GrayText; background: Field; color: FieldText; }
 .row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }

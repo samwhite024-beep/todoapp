@@ -1,6 +1,6 @@
 # Android architecture spike: status
 
-29 November 2026 · **TEST ONLY · synthetic data · not the application · Gate A remains OPEN**
+29 November 2026, updated 7 December 2026 · **TEST ONLY · synthetic data · not the application · Gate A remains OPEN**
 
 This spike validates the risky Android path (Capacitor bridge, one native Room store and outbox, Glance widgets,
 persisted five-second Undo). It contains no accounts, no network code, and none of the family features. Do not
@@ -13,7 +13,7 @@ describe it as the app, and do not treat emulator results as results from the As
 | **COMPILED** | Built by Gradle on the Windows machine; signature and manifest inspected |
 | **JVM TEST** | Automated test on the Windows JVM (Robolectric SQLite). Not a phone or emulator |
 | **EMULATOR** | Observed on the Android 14 (API 34) x86_64 emulator. Not the Asus |
-| **PHONE** | Observed on the Asus Zenfone 9. **None yet** |
+| **PHONE** | Observed on the Asus Zenfone 9 (first session 7 December 2026) |
 | **UNTESTED** | Not done |
 
 ## What was built
@@ -66,8 +66,8 @@ and **declare no INTERNET permission**.
 
 | File | versionCode | SHA-256 |
 |---|---|---|
-| `familytodo-spike-TEST-ONLY-v1.apk` | 1 | `82ec9f9fdcd0466b3a611a13699c5c259a4e456365f098014420093424b08262` |
-| `familytodo-spike-TEST-ONLY-v2.apk` | 2 | `8b774b53cd2eac739e0f385c6e1d372f2e7c42406f9a0448544fe437fc82dc82` |
+| `familytodo-spike-TEST-ONLY-v1.apk` | 1 | `897c019f5e25c69f2c2f60b57e0c6f6f11d9bc47cda4d438af6e130059f335d5` |
+| `familytodo-spike-TEST-ONLY-v2.apk` | 2 | `b04eb1b720dc2708f7f26b34243d3b8e773b2a0e8c60d10d6c57d06aeda15e99` |
 
 Only APK Signature Scheme v2 is present (v3 is not), which Android 14 accepts. Record this before planning any future
 signing-key rotation.
@@ -121,10 +121,29 @@ emulator. A tap in that gap is refused by the stored deadline (JVM-tested as `EX
 ordinary WorkManager job, with no exact-alarm permission and no foreground service. Under Doze or battery restriction
 the delay could be longer. **That is unmeasured and needs the Asus.**
 
+### PHONE (Asus Zenfone 9, 7 December 2026)
+
+APK installed: the 29 November v1 build (SHA-256 `82ec9f9f...08262`), copied by cable and installed by the owner.
+Developer options could not be enabled, so there was no adb access: evidence is the owner's reports, photos (not
+committed, as they show personal content) and the in-app native event log. Exact Android build, launcher version and
+WebView version were not recorded.
+
+| Check | Evidence | Result |
+|---|---|---|
+| Private manual install; app opens; native store answers; seed works | Owner photos | PASS |
+| Today widget placed and configured; two rows plus "Open Today · +8 more"; dark theme | Owner photo | PASS |
+| Widget Undo restores the task to its original place | Event log: Undo at +1,500 ms, `RESTORED_ORIGINAL` | PASS |
+| Undo row appears after completion | Event log: +252 ms and +8 ms | PASS |
+| Undo row removed after the deadline (cable attached, phone in active use) | Event log: expiry job +5,163 ms, redraw without Undo +5,173 ms | PASS |
+| Unplugged, app swiped away, Undo behaviour | Owner report only; no log; idle time short (the 30-minute wait was skipped) | REPORTED WORKING |
+| Title, Add and Open Today shortcuts | Owner report | PASS, but title tap was unreliable (F-10, fix not yet verified on a phone) |
+
+The app was uninstalled afterwards because the phone had to be returned.
+
 ### UNTESTED (do not read any of these as passed)
-- Everything on the Asus Zenfone 9 (the PHONE label has no entries), including real launcher behaviour, battery restrictions, reboot on hardware, and private installation with the owner's confirmations.
+- On the Asus: the F-10 tap fix; Priority widget and two instances together; in-place v1 to v2 update; reboot; Undo timing after long idle or under battery saver; Priority-full fallback; large text.
 - Widget resize across sizes; Priority-full fallback driven from the widget (JVM-tested only); a tap landing exactly in the stale-button gap on a device.
-- Free limited-distribution registration and installing outside the Play Store on the family phone.
+- Free limited-distribution registration (a manual install worked on 7 December; longer-term requirements are not verified).
 - Google sign-in, Supabase, backend security and concurrency, sync, manual backup and restore, iPhone, cost accounts.
 
 ## Findings made during this milestone
@@ -140,6 +159,8 @@ the delay could be longer. **That is unmeasured and needs the Asus.**
 | F-07 | The widget picker preview is Glance's default placeholder. | Open, cosmetic |
 | F-08 | Each refresh composes twice per widget (duplicate RENDER log lines). | Open, minor efficiency |
 | F-09 | The emulator's WebView is 113; the Asus will have a newer one. WebView version on the phone is untested. | Note |
+| F-10 | **Phone:** tapping a task name in the widget often failed, because only the height of the letters was tappable. Title and header now use full-height tap areas. Built and JVM tests pass. | Fixed in source; **not yet verified on a device** |
+| F-11 | **Phone, dark theme:** the selected tab's label was nearly unreadable. Now uses fixed high-contrast colours. | Fixed in source; not yet verified on a device |
 
 ## Five-second Undo requirement
 
@@ -152,6 +173,5 @@ shows an unacceptable delay, a concrete alternative will be brought to the owner
 1. **Back up the signing identity** (needed for every future update): copy the whole folder `C:\Users\X13\.familytodo\signing`
    to storage you control and keep offline (for example an encrypted USB drive). Do not email it or put it in chat. Without
    it, an installed app can never be updated in place.
-2. **Tell me when the Asus is available.** I will then give exact steps for developer options, installing the v1 APK, placing
-   the two widgets and the v2 update test.
-3. Nothing else is needed from you for the Android spike right now.
+2. **Next Asus session:** install the new v1 APK, check the task-name tap, add both widgets, install v2 over it, then restart
+   the phone. Developer mode is not needed.

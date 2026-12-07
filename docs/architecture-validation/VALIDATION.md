@@ -1,6 +1,14 @@
 # Family ToDo architecture validation evidence
 
-28 November 2026 (macOS browser checks) · updated 29 November 2026 (Windows Android spike) · Gate A remains open
+28 November 2026 (macOS browser checks) · updated 29 November 2026 (Windows Android spike) and 7 December 2026 (first Asus session) · Gate A remains open
+
+## Update 7 December 2026: first session on the Asus Zenfone 9
+
+Manual install, Today widget, widget Undo and its removal at about +5.17 s (cable attached, phone in use) passed, from the
+in-app event log and owner observation. Widget shortcuts worked but the title tap was unreliable (F-10, since changed,
+not yet re-tested). An unplugged, app-closed check was reported working without a log or a long idle period. In-place
+update, reboot, Priority widget and battery-restricted timing remain untested on the phone. Detail:
+`android-spike/SPIKE_STATUS.md`.
 
 ## Update 29 November 2026: Android spike on Windows
 
@@ -76,8 +84,8 @@ Official documentation supports Capacitor's Kotlin bridge, Android widget callba
 | Gate | Status | Exact evidence still required |
 |---|---|---|
 | A Android build | **PASSED (COMPILED, 29 Nov)** | Signed Capacitor/Room/Glance spike builds on Windows; v1 and v2 APKs with checksums. Release signing key exists locally; owner backup pending |
-| B Android behaviour | **PARTIAL: emulator passed, phone UNTESTED** | Emulator (Android 14) passed bridge, independent instances, overflow, complete/Undo with process killed, title/Add/open-list, reboot. Still required on the Asus: all of it, plus battery restrictions and Undo redraw timing |
-| C Android distribution | **PARTIAL: emulator update passed** | Signed v1 to v2 in-place update preserved data on the emulator. Still required: free limited-distribution registration if needed and private install plus update on the Asus |
+| B Android behaviour | **PARTIAL: emulator passed, phone partly passed** | Asus (7 Dec): Today widget, complete/Undo, Undo removal about +5.17 s, shortcuts (title tap needed a fix). Still required on the Asus: tap fix, two instances, reboot, long idle and battery restrictions |
+| C Android distribution | **PARTIAL: install passed on Asus, update on emulator only** | Manual private install worked on the Asus; v1 to v2 update preserved data on the emulator. Still required: in-place update on the Asus and any free limited-distribution registration |
 | D iPhone | UNTESTED | iPhone 12: add to home screen, offline capture, close/reopen/reboot, quota error behaviour, service-worker/schema update |
 | E Google authentication | DOCUMENTED ONLY | Owner-controlled projects; correct minimal scopes and audience; both family accounts; native Android token exchange; iPhone OAuth callback/session persistence; no paid domain dependency |
 | F Server invariants | UNTESTED | Actual Postgres concurrent final-slot moves, idempotent replay/payload mismatch, invitation races, atomic transfer/disconnect and revoked ownership |
